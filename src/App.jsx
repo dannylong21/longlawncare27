@@ -1,5 +1,9 @@
 import React, { useState } from "react";
 import ownerPortrait from "../Designer.jpg";
+import mowingEdgingImage from "./assets/mowing-edging.jpg";
+import plantingRemovalImage from "./assets/planting-removal.jpg";
+import mulchingBedsImage from "./assets/mulching-beds.jpg";
+import seasonalCleanupImage from "./assets/seasonal-cleanup.jpg";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -26,7 +30,7 @@ const services = [
     icon: Scissors,
     title: "Mowing & edging",
     detail: "A crisp, even cut with clean edges to frame your whole property.",
-    image: "photo-1558618666-fcd25c85cd64",
+    image: mowingEdgingImage,
   },
   {
     icon: Sprout,
@@ -40,20 +44,20 @@ const services = [
     title: "Planting & removal",
     detail:
       "New plants, fresh beds, and careful removal when a space needs a reset.",
-    image: "photo-1585320806297-9794b3e4eeae",
+    image: plantingRemovalImage,
   },
   {
     icon: Flower2,
     title: "Seasonal cleanups",
     detail:
       "Spring and fall visits to clear debris and get your landscape back in shape.",
-    image: "photo-1501004318641-b39e6451bec6",
+    image: seasonalCleanupImage,
   },
   {
     icon: Trees,
     title: "Mulching & beds",
     detail: "Fresh mulch and defined beds for a polished, healthy landscape.",
-    image: "photo-1585320806297-9794b3e4eeae",
+    image: mulchingBedsImage,
   },
   {
     icon: Leaf,
@@ -82,7 +86,9 @@ const projects = [
 ];
 
 const photo = (id, width = 900) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
+  id.startsWith("http") || id.startsWith("/")
+    ? id
+    : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -328,10 +334,12 @@ function App() {
           <div className="services-grid">
             {services.map(({ icon: Icon, title, detail, image }) => (
               <article className="service-card" key={title}>
-                <img src={photo(image, 640)} alt="" loading="lazy" />
-                <span className="service-icon">
-                  <Icon size={20} />
-                </span>
+                <div className="service-image">
+                  <img src={photo(image, 640)} alt="" loading="lazy" />
+                  <span className="service-icon">
+                    <Icon size={20} />
+                  </span>
+                </div>
                 <div className="service-text">
                   <h3>{title}</h3>
                   <p>{detail}</p>
