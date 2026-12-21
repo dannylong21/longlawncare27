@@ -53,9 +53,7 @@ button {
 }
 .topline-inner {
   min-height: 31px;
-  max-width: 1240px;
   padding: 0 32px;
-  margin: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -77,8 +75,8 @@ button {
   padding-left: 19px;
 }
 .site-header {
-  height: 75px;
-  padding: 0 max(32px, calc((100% - 1180px) / 2));
+  height: 160px;
+  padding-inline: 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -90,39 +88,18 @@ button {
 }
 .brand {
   display: inline-flex;
-  gap: 10px;
   align-items: center;
   color: var(--forest);
   min-width: max-content;
 }
 .brand-mark {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  position: relative;
-  color: var(--leaf);
+  display: block;
 }
-.brand-mark b {
-  position: absolute;
-  font-size: 10px;
-  color: var(--forest);
-  background: var(--paper);
-}
-.brand-copy {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-}
-.brand-copy strong {
-  font-size: 12px;
-  letter-spacing: 0.3px;
-}
-.brand-copy small {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin-top: 3px;
+.brand-mark img {
+  width: 160px;
+  height: 160px;
+  display: block;
+  object-fit: contain;
 }
 .main-nav {
   display: flex;
@@ -1025,10 +1002,8 @@ h2 em {
 .footer-brand {
   color: white;
 }
-.footer-brand .brand-mark,
-.footer-brand .brand-mark b {
-  color: var(--lime);
-  background: var(--deep);
+.footer-brand .brand-mark {
+  display: block;
 }
 .footer-main > p {
   color: #c0cdbd;
@@ -1149,18 +1124,15 @@ h2 em {
     gap: 6px;
   }
   .site-header {
-    height: 65px;
+    height: 112px;
     padding-inline: 19px;
   }
   .brand-mark {
-    width: 35px;
-    height: 35px;
+    display: block;
   }
-  .brand-copy strong {
-    font-size: 11px;
-  }
-  .brand-copy small {
-    font-size: 8px;
+  .brand-mark img {
+    width: 112px;
+    height: 112px;
   }
   .menu-toggle {
     display: block;
@@ -1168,7 +1140,7 @@ h2 em {
   .main-nav {
     display: none;
     position: absolute;
-    top: 65px;
+    top: 112px;
     left: 0;
     right: 0;
     padding: 10px 20px 20px;

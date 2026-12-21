@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import ownerPortrait from "../Designer.jpg";
+import brandLogo from "./assets/logov2.png";
 import mowingEdgingImage from "./assets/mowing-edging.jpg";
 import plantingRemovalImage from "./assets/planting-removal.jpg";
 import mulchingBedsImage from "./assets/mulching-beds.jpg";
@@ -151,12 +152,7 @@ function App() {
           onClick={closeMenu}
         >
           <span className="brand-mark">
-            <Leaf size={25} />
-            <b>LL</b>
-          </span>
-          <span className="brand-copy">
-            <strong>LONG LAWN CARE</strong>
-            <small>& LANDSCAPE DESIGN</small>
+            <img src={brandLogo} alt="Long Lawn Care & Landscape Design" />
           </span>
         </a>
         <button
@@ -549,14 +545,13 @@ function App() {
       </main>
       <footer className="site-footer">
         <div className="footer-main section-wrap">
-          <a className="brand footer-brand" href="#home">
+          <a
+            className="brand footer-brand"
+            href="#home"
+            aria-label="Long Lawn Care & Landscape Design home"
+          >
             <span className="brand-mark">
-              <Leaf size={24} />
-              <b>LL</b>
-            </span>
-            <span className="brand-copy">
-              <strong>LONG LAWN CARE</strong>
-              <small>& LANDSCAPE DESIGN</small>
+              <img src={brandLogo} alt="" />
             </span>
           </a>
           <p>
