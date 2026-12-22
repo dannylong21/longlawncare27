@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import ownerPortrait from "../Designer.jpg";
 import brandLogo from "./assets/logov2.png";
 import mowingEdgingImage from "./assets/mowing-edging.jpg";
@@ -578,6 +579,7 @@ function App() {
           </span>
         </div>
       </footer>
+      <Analytics />
     </>
   );
 }
